@@ -66,7 +66,7 @@ export default function Prototype() {
       </h3>
 
       <p className="mt-4 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto mb-10">
-        Refining our desktop-first framework, we crafted a welcoming visual narrative that captures Ali‑Ketola’s tranquil farm atmosphere and community spirit. We balanced rustic-inspired wood and linen textures with clean, modern layouts, pairing authentic onsite photography with forest green and warm beige accents. Modular design elements—like well-spaced card grids and clear typographic hierarchy—ensure a comfortable, intuitive browsing experience, highlighting accommodations, services, and calls to action in a cohesive flow.
+        Refining my desktop-first framework, I crafted a welcoming visual narrative that captures Ali‑Ketola’s tranquil farm atmosphere and community spirit. I balanced rustic-inspired wood and linen textures with clean, modern layouts, pairing authentic onsite photography with forest green and warm beige accents. Modular design elements—like well-spaced card grids and clear typographic hierarchy—ensure a comfortable, intuitive browsing experience, highlighting accommodations, services, and calls to action in a cohesive flow.
       </p>
 
       <h3

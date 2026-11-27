@@ -129,7 +129,7 @@ export default function Define() {
       </h3>
 
       <p className="mt-4 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto">
-        To address these issues, we set out{" "}
+        To address these issues, I set out{" "}
         <strong className="text-[#F087FE]"> six key goals</strong>:
       </p>
 
@@ -182,7 +182,7 @@ export default function Define() {
       </h3>
 
       <p className="mt-4 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto">
-       <strong className="text-[#F087FE]">We benchmarked three similar hospitality venues</strong> {" "}to surface best practices and differentiation opportunities:
+       <strong className="text-[#F087FE]">I benchmarked three similar hospitality venues</strong> {" "}to surface best practices and differentiation opportunities:
       </p>
 
       <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">

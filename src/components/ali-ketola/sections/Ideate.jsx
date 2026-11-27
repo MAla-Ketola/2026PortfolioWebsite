@@ -37,9 +37,9 @@ export default function Ideate() {
       </h3>
 
       <p className="mt-4 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto">
-        Drawing on Define insights, we established a unified visual direction
+        Drawing on Define insights, I established a unified visual direction
         that marries the farm’s authentic warmth with an understated celebratory
-        spirit. Our streamlined moodboard featured:
+        spirit. My streamlined moodboard featured:
       </p>
 
       <motion.figure
@@ -60,7 +60,7 @@ export default function Ideate() {
       </motion.figure>
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card title="Color & Texture">
+        <Card title="Colour & Texture">
           <div className="flex flex-wrap gap-2 mb-4">
             {palette.map((hex) => (
               <span
@@ -97,7 +97,7 @@ export default function Ideate() {
       </div>
 
       <p className="mt-12 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto">
-        From these foundational elements, we crafted our Brand Guide:
+        From these foundational elements, I crafted the brand guide:
       </p>
 
       <div className="mt-4 space-y-4">
@@ -122,7 +122,7 @@ export default function Ideate() {
             </div>
           </Card>
           <div className="flex flex-col gap-4 h-full">
-            <Card title="Color Palette">
+            <Card title="Colour Palette">
               <div className="space-y-3">
                 {palette.map((hex) => (
                   <div key={hex} className="flex items-center gap-3">
@@ -222,7 +222,7 @@ export default function Ideate() {
       </div>
 
         <p className="mt-12 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto">
-        Simultaneously, we sketched out the site’s structure and early layouts....
+        Simultaneously, I sketched out the site’s structure and early layouts....
       </p>
 
       {/* Sitemap subsection */}
@@ -270,7 +270,7 @@ export default function Ideate() {
       </h3>
       
       <p className="mt-4 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto mb-10">
-        To distill our desktop-first wireframes into key building blocks, we
+        To distil my desktop-first wireframes into key building blocks, I
         focused on six foundational layout patterns:
       </p>
 

@@ -84,7 +84,7 @@ export default function Validate() {
       <SectionHeader label="VALIDATE" title="Outcomes & Reflections" color="#01D6FB" />
 
       <p className="mt-8 max-w-3xl text-lg text-gray-400 leading-relaxed text-center mx-auto">
-        Post-launch, we gathered both quantitative data and direct user feedback to optimize the experience:
+        Post-launch, I gathered both quantitative data and direct user feedback to optimise the experience:
       </p>
 
       {/* Analytics insight cards 2×2 */}

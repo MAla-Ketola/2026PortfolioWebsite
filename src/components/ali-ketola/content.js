@@ -31,10 +31,10 @@ export const goals = [
 ];
 
 export const goalsParagraph = [
-  "Develop a comprehensive brand guide: logo lockups, natural color palette, typographic scale, and UI components.",
+  "Develop a comprehensive brand guide: logo lockups, natural colour palette, typographic scale, and UI components.",
   "Consolidate pages under broad categories (Home, Services, News, About Us, Contact), implement a sticky header, and add clear section headings and breadcrumb trails.",
   "Replace fullscreen backgrounds with split-screen heroes and use responsive, card-based layouts for accommodations, event packages, and corporate retreats.",
-  "Enable Wix’s multilingual feature to centralize content management and eliminate manual duplication across language versions.",
+  "Enable Wix’s multilingual feature to centralise content management and eliminate manual duplication across language versions.",
   "Build the site using repeatable Wix card strips and provide a concise training guide so non-technical staff can add, edit, or remove content independently.",
   "Honor booking preference: Omit on-site booking flows and instead reinforce direct contact with “Get in touch” strip on key pages—making it effortless for visitors to call or email for reservations. call/email contact over on-site checkout",
 ];
@@ -43,12 +43,12 @@ export const competitors = [
   {
     name: "Green Escape",
     notes: "Full-width autoplay hero + search; deep green palette; card grid.",
-    takeaway: "Immersive video storytelling and front-and-center CTAs.",
+    takeaway: "Immersive video storytelling and front-and-centre CTAs.",
     imgPosition: "top",
   },
   {
     name: "Ahlström Noormarkku",
-    notes: "Looping hero, floating phone callout, fixed booking button; muted taupe/brown-gray.",
+    notes: "Looping hero, floating phone callout, fixed booking button; muted taupe/brown-grey.",
     takeaway: "Persistent floating CTAs keep contact options visible at all times.",
     imgPosition: "center",
   },
@@ -98,21 +98,21 @@ export const analyticsCards = [
     note: "navigated to Services first",
     color: "#F087FE",
     title: "Top Pages & Navigation Flows",
-    desc: "The Services page (/palvelut) was the most-visited after the homepage, followed by Accommodations and Event spaces — validating our IA focus.",
+    desc: "The Services page (/palvelut) was the most-visited after the homepage, followed by Accommodations and Event spaces — validating my IA focus.",
   },
   {
     stat: "30–45",
     note: "sessions / day",
     color: "#FED814",
     title: "Overall Traffic Trends",
-    desc: "Sessions stabilized with a slight dip immediately post-launch followed by a steady climb — indicating user acclimation to the new design.",
+    desc: "Sessions stabilised with a slight dip immediately post-launch followed by a steady climb — indicating user acclimation to the new design.",
   },
   {
     stat: "77%",
     note: "mobile (23% desktop)",
     color: "#8C52FD",
     title: "Device Breakdown",
-    desc: "Mobile dominated sessions, confirming the need to prioritize mobile CTA prominence and responsive behavior.",
+    desc: "Mobile dominated sessions, confirming the need to prioritise mobile CTA prominence and responsive behaviour.",
   },
 ];
 
@@ -124,7 +124,7 @@ export const opportunitiesText =
 
 export const lessonsFull = [
   "Invest more time in mastering Wix’s CMS features to streamline content management and translations.",
-  "Prioritize responsive design workflows earlier, using flexible grids and breakpoints to ensure mobile consistency.",
+  "Prioritise responsive design workflows earlier, using flexible grids and breakpoints to ensure mobile consistency.",
   "Explore alternative layout techniques (e.g., Collection elements or custom code) instead of relying solely on repeatable strips for card modules.",
   "Conduct formal usability tests on mobile CTAs and implement A/B tests for hero messaging.",
 ];
