@@ -26,6 +26,8 @@ import {
   platformer,
   PRGlogo,
   portfolio2026,
+  dronykLogo,
+  dronykHero,
 } from "../assets";
 
 export const navLinks = [
@@ -129,13 +131,26 @@ const experiences = [
     points: ["Redesigned a farm business website in Wix to make the content clearer, mobile-friendly, and easier to navigate.",],
   },
    {
-    title: "Alt Zone - UI Developer & UX Designer",
+    title: "UI/UX Team Lead",
     company_name:
       "Psyche's Royale Gaming ry",
     icon: PRGlogo,
     iconBg: "#E6DEDD",
     date: "2025 - Present",
-    points: ["Building features in Unity (C#), translating UX ideas into polished UI flows. I design and iterate interaction patterns (states, feedback, navigation) and implement them with maintainable, script-driven UI logic in collaboration with the team."],
+    points: [
+      "Lead a six person UI/UX team across three products: the ALT Zone mobile game, the ALT Zone website and the PRG organisation website.",
+      "Building the PRG design system from scratch in Figma, and leading a rebuild of the inherited ALT Zone Figma files to proper practice.",
+      "Joined in October 2025 as a UI developer building ALT Zone game UI in Unity and C#, and was promoted to team lead in June 2026.",
+    ],
+  },
+  {
+    title: "Dronyk Skills Coaching Freelance Web Design & Build",
+    company_name:
+      "Dronyk Skills Coaching",
+    icon: dronykLogo,
+    iconBg: "#0C0C0C",
+    date: "2026",
+    points: ["Designed and built a Next.js + TypeScript site from scratch for a basketball coach, integrating Setmore booking, Google Reviews, and a live Instagram feed."],
   },
 ];
 
@@ -143,9 +158,37 @@ const experiences = [
 
 const projects = [
   {
+    name: "Dronyk Skills Coaching",
+    description:
+      "Next.js + TypeScript freelance build for a basketball coach's first-ever website — inline Setmore booking, Google reviews, and a live Instagram gallery.",
+    tags: [
+      {
+        name: "nextjs",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "typescript",
+        color: "green-text-gradient",
+      },
+      {
+        name: "figma",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "ux",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: dronykHero,
+    source_code_link: null,
+    live_demo: "https://dronykskillscoaching.co.uk",
+    page: "/dronyk-skills-coaching",
+    bgColor: "#F844C2",
+  },
+  {
     name: "Ali-Ketola",
     description:
-      "Wix design-to-build for a countryside venue new structure, landing pages, and consistent brand palette to make exploring spaces easier.",
+      "Full UX redesign and Wix build for a countryside venue: clearer structure, warmer branding and a mobile first layout. Bounce rate down 17%, pages per session up 21%.",
     tags: [
       {
         name: "wix",

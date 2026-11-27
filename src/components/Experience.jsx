@@ -5,6 +5,8 @@ import { Float, Environment } from "@react-three/drei";
 import * as THREE from "three";
 import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
+import { useLazyVisible } from "../hooks/useInView";
+import { useCanvasRecovery } from "../hooks/useCanvasRecovery";
 
 import sticker1 from "/Stickers/1.png";
 import sticker2 from "/Stickers/2.png";
@@ -83,35 +85,57 @@ const HeartShape = () => {
   );
 };
 
-const HeartCanvas = () => (
-  <div className="w-[200px] md:w-[240px] h-[150px] md:h-[200px]">
-    <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-      <Suspense fallback={null}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1} />
-        <pointLight position={[-3, -3, 2]} intensity={0.5} color="#F087FE" />
-        <pointLight position={[3, 3, 2]} intensity={0.5} color="#01D6FB" />
-        <HeartShape />
-        <Environment preset="warehouse" />
-      </Suspense>
-    </Canvas>
-  </div>
-);
+const HeartCanvas = () => {
+  const [ref, mounted, active] = useLazyVisible({ rootMargin: "300px" });
+  const [canvasKey, onContextEvents, isRecovering] = useCanvasRecovery();
+  return (
+    <div ref={ref} className="w-[200px] md:w-[240px] h-[150px] md:h-[200px]">
+      {mounted && !isRecovering && (
+        <Canvas
+          key={canvasKey}
+          frameloop={active ? "always" : "never"}
+          camera={{ position: [0, 0, 5], fov: 45 }}
+          onCreated={({ gl }) => onContextEvents(gl)}
+        >
+          <Suspense fallback={null}>
+            <ambientLight intensity={0.5} />
+            <directionalLight position={[5, 5, 5]} intensity={1} />
+            <pointLight position={[-3, -3, 2]} intensity={0.5} color="#F087FE" />
+            <pointLight position={[3, 3, 2]} intensity={0.5} color="#01D6FB" />
+            <HeartShape />
+            <Environment files="/hdri/empty_warehouse_01_1k.hdr" />
+          </Suspense>
+        </Canvas>
+      )}
+    </div>
+  );
+};
 
-const GlassSphereCanvas = () => (
-  <div className="relative z-10 w-[200px] md:w-[200px] h-[100px] md:h-[200px]">
-    <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-      <Suspense fallback={null}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1} />
-        <pointLight position={[-3, -3, 2]} intensity={0.5} color="#F087FE" />
-        <pointLight position={[3, 3, 2]} intensity={0.5} color="#01D6FB" />
-        <GlassSphere />
-        <Environment preset="warehouse" />
-      </Suspense>
-    </Canvas>
-  </div>
-);
+const GlassSphereCanvas = () => {
+  const [ref, mounted, active] = useLazyVisible({ rootMargin: "300px" });
+  const [canvasKey, onContextEvents, isRecovering] = useCanvasRecovery();
+  return (
+    <div ref={ref} className="relative z-10 w-[200px] md:w-[200px] h-[100px] md:h-[200px]">
+      {mounted && !isRecovering && (
+        <Canvas
+          key={canvasKey}
+          frameloop={active ? "always" : "never"}
+          camera={{ position: [0, 0, 5], fov: 45 }}
+          onCreated={({ gl }) => onContextEvents(gl)}
+        >
+          <Suspense fallback={null}>
+            <ambientLight intensity={0.5} />
+            <directionalLight position={[5, 5, 5]} intensity={1} />
+            <pointLight position={[-3, -3, 2]} intensity={0.5} color="#F087FE" />
+            <pointLight position={[3, 3, 2]} intensity={0.5} color="#01D6FB" />
+            <GlassSphere />
+            <Environment files="/hdri/empty_warehouse_01_1k.hdr" />
+          </Suspense>
+        </Canvas>
+      )}
+    </div>
+  );
+};
 
 const extraCard = {
   title: "Next Chapter",

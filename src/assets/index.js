@@ -31,6 +31,30 @@ import oldschool from "./oldschool.webp";
 import platformer from "./platformer.webp";
 import portfolio2026 from "./portfolio2026.png";
 
+import dronykLogo from "./dronyk-skills-coaching/Logo.webp";
+import dronykHero from "./dronyk-skills-coaching/card.webp";
+import dronykPrototype from "./dronyk-skills-coaching/prototype.webp";
+import dronykMobile from "./dronyk-skills-coaching/mobile.webp";
+import dronykSiteMap from "./dronyk-skills-coaching/Site Map@2x.webp";
+import dronykCoachMaitland from "./dronyk-skills-coaching/coachmaitland HERO.webp";
+import dronykM14Hoops from "./dronyk-skills-coaching/M14Hoops HERO.webp";
+import dronykTGK from "./dronyk-skills-coaching/TGK HERO.webp";
+import dronykSetmore from "./dronyk-skills-coaching/setmore.webp";
+import dronykInstagram from "./dronyk-skills-coaching/Instagram.webp";
+import dronykGoogleReviews from "./dronyk-skills-coaching/GoogleReviews.webp";
+import dronykGoogleMaps from "./dronyk-skills-coaching/googleMaps.webp";
+import dronykMoodboard from "./dronyk-skills-coaching/Ideate/moodboard.webp";
+import dronykMyStory from "./dronyk-skills-coaching/prototype/myStory.webp";
+import dronykAboutHero from "./dronyk-skills-coaching/prototype/aboutHero.webp";
+import dronykWhatsOn from "./dronyk-skills-coaching/prototype/whatsOn.webp";
+import dronykSessions from "./dronyk-skills-coaching/prototype/sessions.webp";
+import dronykBooking from "./dronyk-skills-coaching/prototype/booking.webp";
+import dronykKit from "./dronyk-skills-coaching/Kit.webp";
+import dronykCTA from "./dronyk-skills-coaching/CTA.webp";
+import dronykCookieBanner from "./dronyk-skills-coaching/Cookiebanner.webp";
+import dronykAnimationMp4 from "./dronyk-skills-coaching/AnimationGIF.mp4";
+import dronykAnimationWebm from "./dronyk-skills-coaching/AnimationGIF.webm";
+
 import AKproblem1 from "./ali-ketola/AKproblem1.webp";
 import AKproblem2 from "./ali-ketola/AKproblem2.webp";
 import AKproblem3 from "./ali-ketola/AKproblem3.webp";
@@ -113,5 +137,28 @@ export {
   AKwireframeServices,
   AKwireframeAccommodation,
   PRGlogo,
-  portfolio2026
+  portfolio2026,
+  dronykLogo,
+  dronykHero,
+  dronykPrototype,
+  dronykMobile,
+  dronykSiteMap,
+  dronykCoachMaitland,
+  dronykM14Hoops,
+  dronykTGK,
+  dronykSetmore,
+  dronykInstagram,
+  dronykGoogleReviews,
+  dronykGoogleMaps,
+  dronykMoodboard,
+  dronykMyStory,
+  dronykAboutHero,
+  dronykWhatsOn,
+  dronykSessions,
+  dronykBooking,
+  dronykKit,
+  dronykCTA,
+  dronykCookieBanner,
+  dronykAnimationMp4,
+  dronykAnimationWebm
 };

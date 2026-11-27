@@ -9,6 +9,7 @@ import {
   useAnimation,
 } from "framer-motion";
 import { SectionWrapper } from "../hoc";
+import { useInView } from "../hooks/useInView";
 
 const HeroCanvas = lazy(() => import("./HeroCanvas"));
 
@@ -89,6 +90,7 @@ const Hero = () => {
   const [heroLoaded, setHeroLoaded] = useState(false);
   const reduceMotion = useReducedMotion();
   const pinRef = useRef(null);
+  const [visibilityRef, heroInView] = useInView({ rootMargin: "200px" });
   const scrollContainerRef = useRef(null);
   const heroRef = useRef(null);
   const depthFadeRef = useRef(0);
@@ -148,7 +150,10 @@ const Hero = () => {
 
   return (
     <div
-      ref={pinRef}
+      ref={(node) => {
+        pinRef.current = node;
+        visibilityRef.current = node;
+      }}
       className={
         reduceMotion ? "relative w-full" : "relative w-full h-[250svh]"
       }
@@ -171,6 +176,8 @@ const Hero = () => {
               isMobile={isMobile}
               depthFadeRef={depthFadeRef}
               onReady={() => setHeroLoaded(true)}
+              onLost={() => setHeroLoaded(false)}
+              frameloop={heroInView ? "always" : "never"}
             />
           </Suspense>
         </div>
@@ -212,11 +219,11 @@ const Hero = () => {
             </h1>
             {/* TAGS */}
             <div className="animate-fade-up delay-200 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-8 text-white/80 font-mono text-[10px] sm:text-xs md:text-sm font-bold tracking-[0.2em] uppercase opacity-0">
+              <span>UI/UX Design</span>
+              <span className="w-1 h-1 rounded-full bg-white/40" />
+              <span>Design Systems</span>
+              <span className="w-1 h-1 rounded-full bg-white/40" />
               <span>Frontend</span>
-              <span className="w-1 h-1 rounded-full bg-white/40" />
-              <span>UI/UX</span>
-              <span className="w-1 h-1 rounded-full bg-white/40" />
-              <span>Creative Coder</span>
             </div>
 
             {/* SCROLL CUE */}

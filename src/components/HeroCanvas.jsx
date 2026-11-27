@@ -3,11 +3,23 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Decal, Environment, Html } from "@react-three/drei";
 import { EffectComposer, Noise } from "@react-three/postprocessing";
 import * as THREE from "three";
+import { useCanvasRecovery } from "../hooks/useCanvasRecovery";
+
+// Shared across every Shape3D instance so the same icon (of which there are
+// only a handful, reused across up to two dozen shapes) is fetched/decoded once.
+const svgTextureCache = new Map();
 
 const useSVGTexture = (url) => {
-  const [texture, setTexture] = useState(null);
+  const [texture, setTexture] = useState(() => (url ? svgTextureCache.get(url) ?? null : null));
   useEffect(() => {
-    if (!url) return;
+    if (!url) return undefined;
+    const cached = svgTextureCache.get(url);
+    if (cached) {
+      setTexture(cached);
+      return undefined;
+    }
+
+    let cancelled = false;
     fetch(url)
       .then((r) => r.text())
       .then((svgText) => {
@@ -23,9 +35,13 @@ const useSVGTexture = (url) => {
           tex.generateMipmaps = false;
           tex.minFilter = THREE.LinearFilter;
           tex.magFilter = THREE.LinearFilter;
-          setTexture(tex);
+          svgTextureCache.set(url, tex);
+          if (!cancelled) setTexture(tex);
         });
       });
+    return () => {
+      cancelled = true;
+    };
   }, [url]);
   return texture;
 };
@@ -381,11 +397,19 @@ const HeroSceneReady = ({ onReady }) => {
   return null;
 };
 
-const HeroCanvas = ({ isMobile, depthFadeRef, onReady }) => (
+const HeroCanvas = ({ isMobile, depthFadeRef, onReady, frameloop = "always", onLost, onRecovered }) => {
+  const [canvasKey, onContextEvents, isRecovering] = useCanvasRecovery(4000, { onLost, onRecovered });
+  if (isRecovering) return null;
+  return (
   <Canvas
+    key={canvasKey}
+    frameloop={frameloop}
     dpr={[1, isMobile ? 1.5 : 2]}
     gl={{ alpha: true, antialias: false }}
-    onCreated={({ gl }) => gl.setClearColor("#000000", 0)}
+    onCreated={({ gl }) => {
+      gl.setClearColor("#000000", 0);
+      onContextEvents(gl);
+    }}
     camera={{ position: [0, 0, 18], fov: isMobile ? 48 : 36 }}
   >
     <ambientLight intensity={0.5} />
@@ -399,7 +423,7 @@ const HeroCanvas = ({ isMobile, depthFadeRef, onReady }) => (
     )}
 
     <Suspense fallback={null}>
-      <Environment preset={isMobile ? "city" : "warehouse"} />
+      <Environment files={isMobile ? "/hdri/potsdamer_platz_1k.hdr" : "/hdri/empty_warehouse_01_1k.hdr"} />
       <ShapesRow isMobile={isMobile} depthFadeRef={depthFadeRef} />
       {!isMobile && (
         <EffectComposer disableNormalPass>
@@ -409,6 +433,7 @@ const HeroCanvas = ({ isMobile, depthFadeRef, onReady }) => (
       <HeroSceneReady onReady={onReady} />
     </Suspense>
   </Canvas>
-);
+  );
+};
 
 export default HeroCanvas;

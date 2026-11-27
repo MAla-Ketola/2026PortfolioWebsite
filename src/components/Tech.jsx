@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect, useRef, Suspense, lazy } from "react";
 import { motion } from "framer-motion";
 import { SectionWrapper } from "../hoc";
+import { useLazyVisible } from "../hooks/useInView";
 
 const TechCanvas = lazy(() => import("./TechCanvas"));
 
@@ -81,8 +82,7 @@ const Tech = () => {
   const [triggerAnimation, setTriggerAnimation] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [sceneLoaded, setSceneLoaded] = useState(false);
-  const [canvasReady, setCanvasReady] = useState(false);
-  const sectionRef = useRef(null);
+  const [sectionRef, canvasReady, canvasActive] = useLazyVisible({ rootMargin: "300px" });
   const canvasContainerRef = useRef(null);
 
   useEffect(() => {
@@ -98,22 +98,6 @@ const Tech = () => {
     const onWheel = (e) => window.scrollBy({ top: e.deltaY, behavior: "auto" });
     el.addEventListener("wheel", onWheel, { capture: true, passive: true });
     return () => el.removeEventListener("wheel", onWheel, { capture: true });
-  }, []);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setCanvasReady(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
   }, []);
 
   return (
@@ -161,7 +145,12 @@ const Tech = () => {
         <TechShimmer visible={canvasReady && !sceneLoaded} />
         {canvasReady && (
           <Suspense fallback={null}>
-            <TechCanvas isMobile={isMobile} onReady={() => setSceneLoaded(true)} />
+            <TechCanvas
+              isMobile={isMobile}
+              onReady={() => setSceneLoaded(true)}
+              frameloop={canvasActive ? "always" : "never"}
+              onLost={() => setSceneLoaded(false)}
+            />
           </Suspense>
         )}
       </div>

@@ -204,7 +204,7 @@ const Footer = () => {
             ALA-KETOLA
           </p>
           <p className="mt-2 text-sm font-mono uppercase tracking-wider text-white/70">
-            Creative Frontend Developer
+            UI/UX Designer and Frontend Developer
           </p>
         </div>
 

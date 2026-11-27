@@ -3,24 +3,38 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Decal, Float, OrbitControls, Environment } from "@react-three/drei";
 import * as THREE from "three";
 import { technologies } from "../constants";
+import { useCanvasRecovery } from "../hooks/useCanvasRecovery";
+
+// Shared across every TechShape instance so the same icon (only a handful,
+// reused across the whole ring of shapes) is fetched/decoded once.
+const svgTextureCache = new Map();
 
 const useSVGTexture = (url) => {
-  const [texture, setTexture] = useState(null);
+  const [texture, setTexture] = useState(() => (url ? svgTextureCache.get(url) ?? null : null));
   useEffect(() => {
-    if (!url) return;
+    if (!url) return undefined;
+    const cached = svgTextureCache.get(url);
+    if (cached) {
+      setTexture(cached);
+      return undefined;
+    }
 
+    let cancelled = false;
     // Helper function to apply the mobile fix to any loaded texture
     const handleTexture = (tex) => {
       // CRITICAL: Prevents mobile WebGL from crashing on NPOT (Non-Power-Of-Two) images
       tex.generateMipmaps = false;
       tex.minFilter = THREE.LinearFilter;
       tex.magFilter = THREE.LinearFilter;
-      setTexture(tex);
+      svgTextureCache.set(url, tex);
+      if (!cancelled) setTexture(tex);
     };
 
     if (!url.endsWith(".svg")) {
       new THREE.TextureLoader().load(url, handleTexture);
-      return;
+      return () => {
+        cancelled = true;
+      };
     }
     fetch(url)
       .then((r) => r.text())
@@ -38,6 +52,9 @@ const useSVGTexture = (url) => {
           "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sized);
         new THREE.TextureLoader().load(dataUrl, handleTexture);
       });
+    return () => {
+      cancelled = true;
+    };
   }, [url]);
   return texture;
 };
@@ -255,18 +272,24 @@ const AutoRotate = () => {
   return null;
 };
 
-const TechCanvas = ({ isMobile, onReady }) => (
+const TechCanvas = ({ isMobile, onReady, frameloop = "always", onLost, onRecovered }) => {
+  const [canvasKey, onContextEvents, isRecovering] = useCanvasRecovery(4000, { onLost, onRecovered });
+  if (isRecovering) return null;
+  return (
   <Canvas
+    key={canvasKey}
+    frameloop={frameloop}
     dpr={[1, 1.5]}
     camera={{ position: [0, 0, 14], fov: 50 }}
     onCreated={({ gl }) => {
       gl.domElement.style.touchAction = "none";
       gl.domElement.style.pointerEvents = "none";
+      onContextEvents(gl);
     }}
   >
     <ambientLight intensity={0.5} />
     <directionalLight position={[10, 10, 5]} intensity={1} />
-    <Environment preset="city" />
+    <Environment files="/hdri/potsdamer_platz_1k.hdr" />
     <OrbitControls
       enabled={!isMobile}
       enableZoom={false}
@@ -282,6 +305,7 @@ const TechCanvas = ({ isMobile, onReady }) => (
       <SceneReady onReady={onReady} />
     </Suspense>
   </Canvas>
-);
+  );
+};
 
 export default TechCanvas;

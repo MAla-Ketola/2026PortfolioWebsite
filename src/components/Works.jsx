@@ -117,13 +117,7 @@ const ProjectCard = ({
         zIndex: index + 1,
       }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.45, delay: index * 0.07 }}
-        className="relative w-full max-w-7xl mx-auto"
-      >
+      <div className="relative w-full max-w-7xl mx-auto">
         <div className="bg-black rounded-[20px] lg:rounded-[40px] border border-white/10 p-2 lg:p-4 flex flex-col lg:flex-row gap-3 lg:gap-4 lg:h-[550px] overflow-hidden shadow-2xl">
 
           {/* LEFT: Content Panel */}
@@ -189,7 +183,7 @@ const ProjectCard = ({
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

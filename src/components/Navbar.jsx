@@ -93,6 +93,16 @@ const Navbar = () => {
               </button>
             </motion.li>
           ))}
+          <motion.li
+            className="text-[16px] font-bold tracking-widest cursor-pointer text-white hover:text-[#F844C2] transition-colors"
+            whileHover={{ scale: 1.1, rotate: -3 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 400, damping: 15 }}
+          >
+            <Link to="/blog" onClick={() => setToggle(false)}>
+              Blog
+            </Link>
+          </motion.li>
         </ul>
 
         {/* MOBILE MENU TOGGLE */}
@@ -126,6 +136,11 @@ const Navbar = () => {
                   <button type="button">{link.title}</button>
                 </li>
               ))}
+              <li className="font-bold cursor-pointer text-[24px] tracking-tighter w-full text-left text-white hover:text-[#F844C2] transition-colors">
+                <Link to="/blog" onClick={() => setToggle(false)}>
+                  Blog
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

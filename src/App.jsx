@@ -7,7 +7,10 @@ const AliKetolaPage = React.lazy(() => import("./pages/AliKetolaPage"));
 const HappyTrackerPage = React.lazy(() => import("./pages/HappyTrackerPage"));
 const LittleLemonPage = React.lazy(() => import("./pages/LittleLemonPage"));
 const StepAndBloomPage = React.lazy(() => import("./pages/StepAndBloomPage"));
+const DronykPage = React.lazy(() => import("./pages/DronykPage"));
 const ProjectsPage = React.lazy(() => import("./pages/ProjectsPage"));
+const BlogPage = React.lazy(() => import("./pages/BlogPage"));
+const BlogPostPage = React.lazy(() => import("./pages/BlogPostPage"));
 
 const HashScrollHandler = () => {
   const { hash, pathname } = useLocation();
@@ -112,10 +115,34 @@ const App = () => {
               }
             />
             <Route
+              path="/dronyk-skills-coaching"
+              element={
+                <React.Suspense fallback={routeFallback}>
+                  <DronykPage />
+                </React.Suspense>
+              }
+            />
+            <Route
               path="/projects"
               element={
                 <React.Suspense fallback={routeFallback}>
                   <ProjectsPage />
+                </React.Suspense>
+              }
+            />
+            <Route
+              path="/blog"
+              element={
+                <React.Suspense fallback={routeFallback}>
+                  <BlogPage />
+                </React.Suspense>
+              }
+            />
+            <Route
+              path="/blog/:slug"
+              element={
+                <React.Suspense fallback={routeFallback}>
+                  <BlogPostPage />
                 </React.Suspense>
               }
             />

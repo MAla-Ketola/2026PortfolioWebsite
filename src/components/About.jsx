@@ -71,6 +71,7 @@ const About = () => {
               <p>I spent most of my twenties <span className="font-black text-[#8C52FD]">travelling</span> through South America, Southeast Asia, Australia, and New Zealand, working in hospitality and figuring out what I actually wanted to do with my life. The answer turned out to be <span className="font-black text-[#8C52FD]">tech</span>, which surprised me more than anyone.</p>
               <p>I came to it late, on my own terms, with a <span className="font-black text-[#8C52FD]">BSc in Games Technology</span> from UWE Bristol. Hard for someone who was never a science or maths person, and that's exactly why I'm glad I did it.</p>
               <p>What pulled me toward <span className="font-black text-[#8C52FD]">UX</span> was the psychology of it. Good design is <span className="font-black text-[#8C52FD]">applied empathy</span>: understanding what someone needs, sometimes before they can say it themselves. I design in <span className="font-black text-[#8C52FD]">Figma</span>, build in <span className="font-black text-[#8C52FD]">React</span>, and care about products that are accessible, purposeful, and genuinely useful.</p>
+              <p>Today I lead a six person UI/UX team, and I'm happiest building the systems that let a team design well together.</p>
             </motion.div>
 
             {/* TAGS */}
