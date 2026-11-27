@@ -1,0 +1,60 @@
+# Builds the site on every push to main and publishes the built files
+# (the contents of dist/) to the `deploy` branch. Hostinger deploys from
+# `deploy`, so the live site only ever receives built files, never source.
+name: Build and publish to deploy branch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish dist/ to the deploy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin deploy > /dev/null; then
+            git fetch --depth=1 origin deploy
+            git worktree add -B deploy out origin/deploy
+          else
+            git worktree add --orphan -b deploy out
+          fi
+
+          # Replace everything on the branch with the fresh build (dotfiles such as .htaccess included)
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a dist/. out/
+
+          cd out
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Build output unchanged; nothing to publish."
+            exit 0
+          fi
+          git commit -m "Deploy ${GITHUB_SHA::7}"
+          git push origin deploy
