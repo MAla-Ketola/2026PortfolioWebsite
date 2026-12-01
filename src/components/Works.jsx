@@ -87,6 +87,17 @@ const GradientViewButton = ({ href, children }) => {
   );
 };
 
+/* --- [Status Pill (e.g. "In progress")] --- */
+const StatusPill = ({ children }) => (
+  <span className="inline-flex items-center gap-2 rounded-full border border-[#FED814]/40 bg-black/40 px-3 py-1 text-[10px] lg:text-xs font-black uppercase tracking-widest text-[#FED814]">
+    <span className="relative flex h-2 w-2">
+      <span className="absolute inline-flex h-full w-full rounded-full bg-[#FED814] opacity-75 animate-ping" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FED814]" />
+    </span>
+    {children}
+  </span>
+);
+
 /* --- [ProjectCard] --- */
 const ProjectCard = ({
   index,
@@ -99,6 +110,7 @@ const ProjectCard = ({
   live_demo_label,
   page,
   bgColor,
+  status,
 }) => {
   const number = String(index + 1).padStart(2, "0");
 
@@ -124,9 +136,12 @@ const ProjectCard = ({
           <div className="flex-1 flex flex-col justify-between p-4 lg:p-8">
             <div>
               <div className="flex flex-col gap-1 lg:gap-2 mb-4 lg:mb-8">
-                <span className="font-black text-2xl lg:text-5xl text-white tracking-tighter" style={{ fontFamily: "impact, sans-serif" }}>
-                  {number}
-                </span>
+                <div className="flex items-center gap-3 lg:gap-4">
+                  <span className="font-black text-2xl lg:text-5xl text-white tracking-tighter" style={{ fontFamily: "impact, sans-serif" }}>
+                    {number}
+                  </span>
+                  {status && <StatusPill>{status}</StatusPill>}
+                </div>
 
                 <h3
                   className="font-black text-2xl lg:text-6xl text-white uppercase tracking-tighter leading-[0.9] break-words"

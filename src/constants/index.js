@@ -28,6 +28,7 @@ import {
   portfolio2026,
   dronykLogo,
   dronykHero,
+  prgHero,
 } from "../assets";
 
 export const navLinks = [
@@ -157,6 +158,30 @@ const experiences = [
 
 
 const projects = [
+  {
+    name: "PRG: Psyche's Royale Gaming ry",
+    description:
+      "Building a design system from scratch for a nonprofit gaming community, then shipping the front page entirely from it.",
+    tags: [
+      {
+        name: "figma",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "designsystem",
+        color: "green-text-gradient",
+      },
+      {
+        name: "ux",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: prgHero,
+    source_code_link: null,
+    page: "/psyches-royale-gaming",
+    bgColor: "#8C52FD",
+    status: "In progress",
+  },
   {
     name: "Dronyk Skills Coaching",
     description:

@@ -54,6 +54,21 @@ import dronykCTA from "./dronyk-skills-coaching/CTA.webp";
 import dronykCookieBanner from "./dronyk-skills-coaching/Cookiebanner.webp";
 import dronykAnimationMp4 from "./dronyk-skills-coaching/AnimationGIF.mp4";
 import dronykAnimationWebm from "./dronyk-skills-coaching/AnimationGIF.webm";
+import prgHero from "./PRG/Hero Img.webp";
+import prgWireframe from "./PRG/wireframe.webp";
+import prgHifiV1 from "./PRG/hifi-v1.webp";
+import prgHifiV4 from "./PRG/hifi-v4.webp";
+import prgHomeWeb from "./PRG/home-web.webp";
+import prgCardArt from "./PRG/card-art.webp";
+import prgHomeWebHero from "./PRG/home-web-hero.webp";
+import prgHomeMob from "./PRG/home-mob.webp";
+import prgInspo0 from "./PRG/inspo-0.webp";
+import prgInspo1 from "./PRG/inspo-1.webp";
+import prgInspo2 from "./PRG/inspo-2.webp";
+import prgInspo3 from "./PRG/inspo-3.webp";
+import prgInspo4 from "./PRG/inspo-4.webp";
+import prgGithubBoard from "./PRG/github-board.webp";
+import prgSitemap from "./PRG/sitemap.webp";
 
 import AKproblem1 from "./ali-ketola/AKproblem1.webp";
 import AKproblem2 from "./ali-ketola/AKproblem2.webp";
@@ -160,5 +175,20 @@ export {
   dronykCTA,
   dronykCookieBanner,
   dronykAnimationMp4,
-  dronykAnimationWebm
+  dronykAnimationWebm,
+  prgHero,
+  prgWireframe,
+  prgHifiV1,
+  prgHifiV4,
+  prgHomeWeb,
+  prgCardArt,
+  prgHomeWebHero,
+  prgHomeMob,
+  prgInspo0,
+  prgInspo1,
+  prgInspo2,
+  prgInspo3,
+  prgInspo4,
+  prgGithubBoard,
+  prgSitemap
 };

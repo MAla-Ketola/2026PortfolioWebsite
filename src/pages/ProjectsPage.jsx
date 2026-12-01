@@ -54,7 +54,17 @@ const GlowIconButton = ({ href, icon, external = false }) => (
   </a>
 );
 
-const ProjectCard = ({ index, name, description, tags, image, source_code_link, live_demo, live_demo_label, page, bgColor }) => {
+const StatusPill = ({ children }) => (
+  <span className="inline-flex items-center gap-2 rounded-full border border-[#FED814]/40 bg-black/60 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#FED814]">
+    <span className="relative flex h-2 w-2">
+      <span className="absolute inline-flex h-full w-full rounded-full bg-[#FED814] opacity-75 animate-ping" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FED814]" />
+    </span>
+    {children}
+  </span>
+);
+
+const ProjectCard = ({ index, name, description, tags, image, source_code_link, live_demo, live_demo_label, page, bgColor, status }) => {
   const colorHex = bgColor || palette[index % palette.length];
 
   return (
@@ -67,9 +77,14 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
     >
       {/* Image panel */}
       <div
-        className="w-full h-[200px] flex items-center justify-center p-6"
+        className="relative w-full h-[200px] flex items-center justify-center p-6"
         style={{ backgroundColor: colorHex }}
       >
+        {status && (
+          <div className="absolute top-3 left-3 z-10">
+            <StatusPill>{status}</StatusPill>
+          </div>
+        )}
         <img
           src={image}
           alt={name}

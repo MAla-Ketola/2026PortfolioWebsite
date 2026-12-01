@@ -8,7 +8,8 @@ const HappyTrackerPage = React.lazy(() => import("./pages/HappyTrackerPage"));
 const LittleLemonPage = React.lazy(() => import("./pages/LittleLemonPage"));
 const StepAndBloomPage = React.lazy(() => import("./pages/StepAndBloomPage"));
 const DronykPage = React.lazy(() => import("./pages/DronykPage"));
-const ProjectsPage = React.lazy(() => import("./pages/ProjectsPage"));
+const PRGPage = React.lazy(() => import("./pages/PRGPage"));
+const ProjectsPage =React.lazy(() => import("./pages/ProjectsPage"));
 const BlogPage = React.lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = React.lazy(() => import("./pages/BlogPostPage"));
 
@@ -119,6 +120,14 @@ const App = () => {
               element={
                 <React.Suspense fallback={routeFallback}>
                   <DronykPage />
+                </React.Suspense>
+              }
+            />
+            <Route
+              path="/psyches-royale-gaming"
+              element={
+                <React.Suspense fallback={routeFallback}>
+                  <PRGPage />
                 </React.Suspense>
               }
             />
