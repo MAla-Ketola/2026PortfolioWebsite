@@ -159,9 +159,9 @@ const experiences = [
 
 const projects = [
   {
-    name: "PRG: Psyche's Royale Gaming ry",
+    name: "Psyche's Royale Gaming",
     description:
-      "Building a design system from scratch for a nonprofit gaming community, then shipping the front page entirely from it.",
+      "A design system built from scratch so the design team can ship a nonprofit's website, starting with the front page.",
     tags: [
       {
         name: "figma",

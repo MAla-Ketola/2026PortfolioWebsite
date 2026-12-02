@@ -9,11 +9,6 @@ export default function Define() {
     <section id="define" className="mt-12">
       <SectionHeader label="DEFINE" title="Starting from a Blank Slate" color="#25E995" />
 
-      {/* Subsection: The Stakes */}
-      <SubHeading className="mt-12">The Stakes</SubHeading>
-
-      <p className={bodyText}>{stakes}</p>
-
       <motion.div
         className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-6"
         initial="hidden"
@@ -31,7 +26,7 @@ export default function Define() {
             className="text-center"
           >
             <div
-              className="text-3xl md:text-4xl font-black tracking-tight"
+              className="text-4xl md:text-5xl font-black tracking-tight"
               style={{ color: palette[i % palette.length], fontFamily: "'Milkyway', sans-serif" }}
             >
               {s.value}
@@ -43,13 +38,18 @@ export default function Define() {
         ))}
       </motion.div>
 
+      {/* Subsection: The Stakes */}
+      <SubHeading className="mt-12">The Stakes</SubHeading>
+
+      <p className={bodyText}>{stakes}</p>
+
       {/* Subsection: My Role and the Decision */}
       <SubHeading>My Role and the Decision</SubHeading>
 
       <p className={bodyText}>
         I lead PRG&rsquo;s UI/UX design team: six designers, three on the
         websites and three on the game. I stepped into the lead role without a
-        formal handover. The PRG site is only just getting started, from a
+        formal handover. The PRG site was only just getting started, from a
         blank slate.
       </p>
 

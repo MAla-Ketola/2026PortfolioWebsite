@@ -71,9 +71,9 @@ function BriefIssue() {
           </svg>
           Open
         </span>
-        <span className="font-bold text-white">Page brief: [page] (WEB and MOB)</span>
-        <span className="rounded-full border border-[#F85149]/60 px-2 py-0.5 text-[11px] font-bold text-[#F85149]">
-          P0
+        <span className="font-bold text-white">Page brief: Pitchaamo (WEB and MOB)</span>
+        <span className="rounded-full border border-[#DB6D28]/60 px-2 py-0.5 text-[11px] font-bold text-[#DB6D28]">
+          P1
         </span>
       </div>
       <div className="px-5 md:px-6 py-5">
@@ -116,13 +116,13 @@ export default function Implement() {
       >
         <img
           src={prgGithubBoard}
-          alt="The Web UI/UX GitHub Projects board with page cards in To-do, In Progress and Waiting for Review columns, each tagged P0 or P1"
+          alt="The Web UI/UX GitHub Projects board, with the Pitchaamo, Creative Crossroads and Design System cards in the In Progress column"
           className="w-full h-auto select-none"
           loading="lazy"
         />
         <figcaption className="flex items-center justify-between gap-3 px-5 py-3 border-t border-white/10">
           <span className="text-sm text-gray-400">
-            The team&rsquo;s GitHub Projects board: one card per page, one owner per card.
+            The team&rsquo;s GitHub Projects board: one card per page, with owners assigned as work starts.
           </span>
           <a
             href={prgGithubBoard}

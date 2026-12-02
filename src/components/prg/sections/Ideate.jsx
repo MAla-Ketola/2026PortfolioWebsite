@@ -5,6 +5,8 @@ import {
   directionSteps,
   inspirationTakeaways,
   graphicDirection,
+  styleNotes,
+  logoColourNote,
   systemDecisions,
 } from "../content";
 import {
@@ -20,6 +22,20 @@ import {
 } from "../../../assets";
 import DesignSystem from "./DesignSystem";
 import { palette, bodyText, SubHeading, ScrollFrame } from "../shared/blocks";
+
+/* Short labelled notes on what each version tried and why it changed. */
+function StyleNotes({ notes, className = "" }) {
+  return (
+    <dl className={`space-y-3 ${className}`}>
+      {notes.map(({ label, text }) => (
+        <div key={label}>
+          <dt className="font-bold text-white text-sm">{label}</dt>
+          <dd className="mt-1 text-sm md:text-base text-gray-400 leading-relaxed">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 function StepIntro({ n, title, desc }) {
   return (
@@ -65,7 +81,7 @@ export default function Ideate() {
       <SubHeading>Finding the Direction</SubHeading>
 
       <p className={bodyText}>
-        The front page went from references to a chosen look in four steps:
+        The front page went from references to a final look in four steps:
       </p>
 
       <div className="mt-12 space-y-16">
@@ -128,16 +144,22 @@ export default function Ideate() {
         <div className="space-y-6">
           <StepIntro n={3} {...explorations} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
             <ScrollFrame
               src={prgHifiV1}
-              alt="Hi-fi exploration v1: light hero with dark rounded section bands on a grid texture"
-              caption="v1: dark rounded bands on a grid texture"
+              alt="Hi-fi exploration, version 1: light hero with dark rounded section bands on a grid texture"
+              caption="Version 1: dark rounded bands on a grid texture"
             />
+            <StyleNotes notes={styleNotes.version1} className="mt-4 px-5" />
+            </div>
+            <div>
             <ScrollFrame
               src={prgHifiV4}
-              alt="Hi-fi exploration v4: pink-led boxed cards on a dark page"
-              caption="v4: pink-led boxed cards on a dark page"
+              alt="Hi-fi exploration, version 2: magenta-led boxed cards on a dark page"
+              caption="Version 2: magenta-led boxed cards on a dark page"
             />
+            <StyleNotes notes={styleNotes.version2} className="mt-4 px-5" />
+            </div>
           </div>
         </div>
 
@@ -152,22 +174,28 @@ export default function Ideate() {
           >
             <img
               src={prgHomeWebHero}
-              alt="The chosen direction: front page hero with a lilac gradient, bold black headline, purple buttons and the PRG marquee band"
+              alt="The final direction: front page hero with a lilac gradient, bold black headline, purple buttons and the PRG marquee band"
               className="w-full h-auto select-none"
               loading="lazy"
             />
             <figcaption className="px-5 py-3 border-t border-white/10 text-sm text-gray-400">
-              Chosen direction: the front page hero. The full page follows in Prototype.
+              Final direction: the front page hero. The full page follows in Prototype.
             </figcaption>
           </motion.figure>
+
+          <StyleNotes notes={styleNotes.final} className="max-w-4xl mx-auto px-5" />
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="max-w-4xl mx-auto"
+            className="max-w-4xl mx-auto space-y-4"
           >
+            <Card>
+              <h4 className="font-bold text-white text-base mb-2">Why magenta became violet</h4>
+              <p className="text-sm md:text-base text-gray-400 leading-relaxed">{logoColourNote}</p>
+            </Card>
             <Card>
               <div className="flex flex-wrap items-center gap-3 mb-2">
                 <h4 className="font-bold text-white text-base">Graphic direction: black line art</h4>
@@ -188,7 +216,7 @@ export default function Ideate() {
         transition={{ duration: 0.5 }}
         className={`${bodyText} mt-16`}
       >
-        <strong className="text-[#F087FE]">The chosen direction became the tokens below.</strong>
+        <strong className="text-[#F087FE]">The final direction became the tokens below.</strong>
       </motion.p>
 
       {/* Part B: Locking it into a system */}
@@ -196,13 +224,11 @@ export default function Ideate() {
 
       <p className={bodyText}>
         Recreated live below in PRG&rsquo;s own tokens: colour with contrast
-        ratios, type, spacing, shape and the core components with their states.
+        ratios, type, spacing, shape and a selection of components with their states.
       </p>
 
-      <DesignSystem />
-
       {/* Part C: How the system is built */}
-      <SubHeading className="mt-24">How the System Is Built</SubHeading>
+      <SubHeading className="mt-16">How the System Is Built</SubHeading>
 
       <p className={bodyText}>
         Five decisions make it a real system rather than a sticker sheet:
@@ -231,6 +257,9 @@ export default function Ideate() {
           </motion.div>
         ))}
       </motion.div>
+
+      {/* The tokens and components themselves */}
+      <DesignSystem />
     </section>
   );
 }

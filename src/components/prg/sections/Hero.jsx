@@ -24,7 +24,7 @@ export default function Hero() {
           className="font-black text-white text-5xl md:text-8xl uppercase tracking-tighter leading-[0.9]"
           style={{ fontFamily: "'Milkyway', sans-serif", textShadow: "4px 4px 0 #8C52FD" }}
         >
-          PRG: Psyche&rsquo;s Royale Gaming ry
+          Psyche&rsquo;s Royale Gaming
         </h1>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -33,8 +33,8 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mx-auto mt-6 max-w-2xl text-lg md:text-xl text-gray-400 leading-relaxed"
         >
-          Building a design system from scratch for a nonprofit gaming
-          community, then shipping the front page entirely from it.
+          A design system built from scratch so the design team can ship a
+          nonprofit&rsquo;s website, starting with the front page.
         </motion.p>
       </motion.div>
 

@@ -71,22 +71,3 @@ export function StatusPill({ children }) {
     </span>
   );
 }
-
-/* "Where it stands" status card with a pulsing In Progress tag. */
-export function InProgressCard({ title = "Where It Stands", children }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="mt-16 bg-[#111] rounded-[20px] border border-white/10 p-8 md:p-12 text-center"
-    >
-      <StatusPill>In Progress</StatusPill>
-      <h4 className="mt-4 font-bold text-white text-xl">{title}</h4>
-      <p className="mt-4 max-w-2xl mx-auto text-base md:text-lg text-gray-400 leading-relaxed">
-        {children}
-      </p>
-    </motion.div>
-  );
-}

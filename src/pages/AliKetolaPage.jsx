@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import AliKetola from "../components/ali-ketola/AliKetola";
 import Footer from "../components/Footer";
+import NextCaseStudy from "../components/NextCaseStudy";
 
 const sections = [
   { id: "overview",  label: "OVERVIEW",  color: "#FFFFFF" },
@@ -164,6 +165,7 @@ export default function AliKetolaPage() {
       <main id="overview" className="relative z-10 pt-6 pb-24 lg:pb-16 px-4 sm:px-6 bg-black">
         <CaseStudyProgress />
         <AliKetola />
+        <NextCaseStudy />
       </main>
       <div className="pb-14">
         <Footer />

@@ -5,9 +5,54 @@ import {
   assembledFrom,
   twoReaders,
   readerRoutes,
+  orderStory,
+  orderDifference,
+  sectionOrders,
 } from "../content";
 import { prgHomeWeb, prgHomeMob } from "../../../assets";
 import { palette, bodyText, SubHeading, ScrollFrame } from "../shared/blocks";
+
+/* How the front page section order changed, with Get Involved highlighted. */
+function SectionOrders() {
+  return (
+    <motion.div
+      className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4"
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+    >
+      {sectionOrders.map(({ version, order }) => (
+        <motion.div
+          key={version}
+          variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
+        >
+          <Card className="h-full">
+            <h4 className="font-bold text-white text-base mb-4">{version}</h4>
+            <ol className="space-y-2">
+              {order.map((name, i) => {
+                const highlight = name === "Get Involved";
+                return (
+                  <li
+                    key={name}
+                    className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-bold ${
+                      highlight
+                        ? "bg-[#F087FE] border-[#F087FE] text-black"
+                        : "border-white/10 text-gray-300"
+                    }`}
+                  >
+                    <span>{i + 1}</span>
+                    <span>{name}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </Card>
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+}
 
 export default function Prototype() {
   return (
@@ -84,7 +129,7 @@ export default function Prototype() {
         className={`${bodyText} mt-8`}
       >
         <strong className="text-[#F087FE]">Nothing here is drawn twice</strong>,
-        which is what will make the next 14 pages fast.
+        so the next 14 pages will not have to start from scratch.
       </motion.p>
 
       {/* Part C: A decision I made */}
@@ -126,6 +171,17 @@ export default function Prototype() {
         ))}
       </motion.div>
 
+      <SubHeading className="mt-24">How the Section Order Changed</SubHeading>
+
+      <p className={bodyText}>{orderStory}</p>
+
+      <SectionOrders />
+
+      <p className="mt-4 text-sm text-gray-400 leading-relaxed text-center">
+        Order of these sections after the hero and about sections.
+      </p>
+
+      <p className={`${bodyText} mt-8`}>{orderDifference}</p>
     </section>
   );
 }
