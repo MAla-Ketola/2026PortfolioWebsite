@@ -140,6 +140,70 @@ const Hero = () => {
     return () => unsub();
   }, [reduceMotion, shapesProgress]);
 
+  /* Scroll cue: spin the ring while hovered OR keyboard-focused */
+  const cueStateRef = useRef({ hover: false, focus: false });
+  const setCueActive = (key, value) => {
+    const state = cueStateRef.current;
+    const wasActive = state.hover || state.focus;
+    state[key] = value;
+    const isActive = state.hover || state.focus;
+    if (isActive === wasActive) return;
+    if (isActive) {
+      if (!reduceMotion) {
+        ringControls.start({ rotate: 360, transition: { duration: 3, repeat: Infinity, ease: "linear" } });
+      }
+    } else {
+      ringControls.start({ rotate: 0, transition: { duration: 0.6, ease: "easeOut" } });
+    }
+  };
+
+  /* Scroll cue: land with the hero transition finished and "Projects" fully in view.
+     Base target is the end of the pin wrapper (scrollYProgress === 1), where the
+     pulled-up Works section has the heading on screen. If the heading would still
+     be cut off there (short viewports, or reduced motion where there is no pin
+     or overlap), scroll further until the whole heading fits below the navbar. */
+  const scrollToProjects = () => {
+    const container = scrollContainerRef.current || document.getElementById("app-scroll");
+    const pin = pinRef.current;
+    if (!container || !pin) return;
+
+    const containerTop = container.getBoundingClientRect().top;
+    const toScrollY = (rect) => rect - containerTop + container.scrollTop;
+    const viewportH = container.clientHeight;
+    const pinRect = pin.getBoundingClientRect();
+
+    // Scroll position where the pinned hero has finished its transition
+    const pinEnd = toScrollY(pinRect.bottom) - viewportH;
+    let target = pinEnd;
+
+    const heading = document.querySelector("#work h2");
+    if (heading) {
+      const nav = document.querySelector("nav");
+      const navH = nav ? nav.getBoundingClientRect().height : 0;
+      const gap = 24;
+      const hRect = heading.getBoundingClientRect();
+      const headingTop = toScrollY(hRect.top);
+      const headingBottom = toScrollY(hRect.bottom);
+
+      const headingAtTop = headingTop - navH - gap;
+
+      if (reduceMotion) {
+        // No pin and no overlap: the hero is a plain 100svh block, so bring
+        // the Works section up under the navbar.
+        target = headingAtTop;
+      } else if (headingBottom + gap > pinEnd + viewportH) {
+        // Heading would be cut off at the pin end: scroll just enough to show
+        // it, but never so far that its top slides under the navbar.
+        target = Math.max(pinEnd, Math.min(headingBottom + gap - viewportH, headingAtTop));
+      }
+    }
+
+    const maxScroll = container.scrollHeight - viewportH;
+    target = Math.min(Math.max(0, Math.ceil(target)), maxScroll);
+
+    container.scrollTo({ top: target, behavior: reduceMotion ? "instant" : "smooth" });
+  };
+
   useMotionValueEvent(smoothProgress, "change", (v) => {
     if (reduceMotion) {
       setTextHidden(false);
@@ -228,13 +292,18 @@ const Hero = () => {
 
             {/* SCROLL CUE */}
             <div className="animate-fade-up delay-300 flex items-center justify-center opacity-0">
-              <div
-                className="relative w-[110px] h-[110px] flex-shrink-0 pointer-events-auto cursor-pointer"
-                aria-hidden="true"
-                onMouseEnter={() => !reduceMotion && ringControls.start({ rotate: 360, transition: { duration: 3, repeat: Infinity, ease: "linear" } })}
-                onMouseLeave={() => ringControls.start({ rotate: 0, transition: { duration: 0.6, ease: "easeOut" } })}
+              <button
+                type="button"
+                aria-label="Scroll to projects"
+                tabIndex={textHidden ? -1 : 0}
+                className="relative block w-[110px] h-[110px] flex-shrink-0 pointer-events-auto cursor-pointer appearance-none bg-transparent border-0 p-0 m-0 rounded-full focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F844C2]"
+                onClick={scrollToProjects}
+                onMouseEnter={() => setCueActive("hover", true)}
+                onMouseLeave={() => setCueActive("hover", false)}
+                onFocus={() => setCueActive("focus", true)}
+                onBlur={() => setCueActive("focus", false)}
               >
-                <motion.svg width="110" height="110" viewBox="0 0 100 100" fill="none" className="absolute inset-0" animate={ringControls}>
+                <motion.svg width="110" height="110" viewBox="0 0 100 100" fill="none" className="absolute inset-0" animate={ringControls} aria-hidden="true" focusable="false">
                   <defs>
                     <path id="hero-scroll-path" d="M 8,50 A 42,42 0 0,1 50,8 A 42,42 0 0,1 92,50 A 42,42 0 0,1 50,92 A 42,42 0 0,1 8,50" />
                     <linearGradient id="ringGradient" gradientUnits="userSpaceOnUse" x1="29" y1="14" x2="71" y2="86">
@@ -257,6 +326,8 @@ const Hero = () => {
                 <motion.svg
                   width="110" height="110" viewBox="0 0 100 100" fill="none"
                   className="absolute inset-0"
+                  aria-hidden="true"
+                  focusable="false"
                   animate={{ y: [0, -5, 0] }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                 >
@@ -266,7 +337,7 @@ const Hero = () => {
                     fillOpacity="0.85"
                   />
                 </motion.svg>
-              </div>
+              </button>
             </div>
 
           </motion.div>
