@@ -311,7 +311,7 @@ const Shape3D = ({
 const ShapesRow = ({ isMobile, depthFadeRef }) => {
   const groupRef = useRef();
 
-  const { shapes, totalWidth } = useMemo(() => {
+  const { shapes, totalWidth, spacing } = useMemo(() => {
     const desktopItems = [
       { type: "heart", color: "#8C52FD", scale: 2, icon: "code" },
       { type: "box", color: "#FED814", scale: 2.2, icon: "computer" },
@@ -339,25 +339,31 @@ const ShapesRow = ({ isMobile, depthFadeRef }) => {
     ];
 
     const items = isMobile ? mobileItems : desktopItems;
-    const sp = isMobile ? 1.7 : 2.65;
-    const mobileScale = isMobile ? 0.7 : 1;
+    const sp = isMobile ? 1.7 : 2.2;
+    const mobileScale = 0.7;
+    const desktopScale = 0.8;
+    const sizeScale = isMobile ? mobileScale : desktopScale;
     const total = items.length * sp;
     const shapesData = items.map((item, i) => ({
       ...item,
-      scale: item.scale * mobileScale,
+      scale: item.scale * sizeScale,
       x: i * sp,
     }));
-    return { shapes: shapesData, totalWidth: total };
+    return { shapes: shapesData, totalWidth: total, spacing: sp };
   }, [isMobile]);
 
-  const yPos = isMobile ? -3 : -2.5;
+  const yPos = isMobile ? -3 : -2.1;
   const visibleStartIndex = isMobile ? 2 : 3;
+  // Two sets give a covered window of (totalWidth - spacing). Shifting by half a
+  // gap centres that window on screen, so the tighter desktop row still reaches
+  // both edges on wide viewports.
+  const centerShift = isMobile ? 0 : spacing / 2;
 
   useFrame(({ clock }) => {
     if (!groupRef.current) return;
     const speed = 0.7;
     const offset = (clock.getElapsedTime() * speed) % totalWidth;
-    groupRef.current.position.x = -totalWidth / 2 - offset;
+    groupRef.current.position.x = -totalWidth / 2 + centerShift - offset;
     groupRef.current.position.z = 1;
     groupRef.current.position.y = yPos;
     groupRef.current.scale.set(1, 1, 1);

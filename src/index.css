@@ -275,6 +275,17 @@ p {
 .hero-content { opacity: 1; transform: translateY(0); }
 .hero-vignette { opacity: 1; transition: opacity 0.1s linear; }
 
+/* Homepage sections after the hero. With motion allowed, they slide up over
+   the last part of the pinned hero so the shapes hand over to "Projects".
+   The top fades from transparent so the black doesn't cut across the shapes. */
+.home-after-hero { --hero-overlap: 65svh; background-color: #000; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-after-hero {
+    margin-top: calc(-1 * var(--hero-overlap));
+    background: linear-gradient(to bottom, transparent 0, #000 var(--hero-overlap));
+  }
+}
+
 /* --- Fill-fade dark variant (About / Contact titles) --- */
 @keyframes fillFadeDark {
   0% { color: transparent; text-shadow: 0px 0px 0 transparent; opacity: 0; transform: translateY(20px); }

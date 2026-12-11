@@ -110,12 +110,12 @@ const Hero = () => {
     mass: 0.7,
   });
 
-  const shapesProgress = useTransform(smoothProgress, [0.18, 1], [0, 1]);
-  const textOpacity = useTransform(smoothProgress, [0, 0.18], [1, 0]);
-  const textY = useTransform(smoothProgress, [0, 0.18], [0, 12]);
+  const shapesProgress = useTransform(smoothProgress, [0.15, 1], [0, 1]);
+  const textOpacity = useTransform(smoothProgress, [0, 0.3], [1, 0]);
+  const textY = useTransform(smoothProgress, [0, 0.3], [0, 12]);
   const textBlur = useTransform(
     smoothProgress,
-    [0, 0.18],
+    [0, 0.3],
     ["blur(0px)", "blur(4px)"],
   );
 
@@ -145,7 +145,7 @@ const Hero = () => {
       setTextHidden(false);
       return;
     }
-    setTextHidden(v >= 0.18);
+    setTextHidden(v >= 0.3);
   });
 
   return (
@@ -155,7 +155,7 @@ const Hero = () => {
         visibilityRef.current = node;
       }}
       className={
-        reduceMotion ? "relative w-full" : "relative w-full h-[250svh]"
+        reduceMotion ? "relative w-full" : "relative w-full h-[170svh]"
       }
     >
       <section
@@ -183,7 +183,7 @@ const Hero = () => {
         </div>
 
         {/* 3. CONTENT */}
-        <div className="hero-content relative z-10 h-full flex flex-col items-center justify-center px-4 pb-72 md:pb-80 pointer-events-none">
+        <div className="hero-content relative z-10 h-full flex flex-col items-center justify-center px-4 pb-48 md:pb-56 pointer-events-none">
           <motion.div
             className={[
               "pointer-events-auto text-center relative",

@@ -73,7 +73,8 @@ const App = () => {
             <Route path="/" element={
               <>
                 <Hero />
-                <div className="bg-black">
+                {/* Pulled up over the end of the pinned hero (see .home-after-hero) */}
+                <div className="home-after-hero relative z-10">
                   <Works />
                   <About />
                   <Tech />
